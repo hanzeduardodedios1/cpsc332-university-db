@@ -1,0 +1,270 @@
+% CPSC 332 Fall 2026 term project report.
+% Compile from this directory:
+%   tectonic report.tex
+%   pdflatex report.tex
+% Screenshot placeholders are replaced automatically when the PNG files
+% listed in each caption are added under report/screenshots/.
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.85in]{geometry}
+\usepackage{graphicx}
+\usepackage[normalem]{ulem}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, calc, backgrounds, positioning}
+\usepackage{pdflscape}
+\usepackage{float}
+\usepackage{adjustbox}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  tabsize=4,
+  frame=single,
+  rulecolor=\color{black!45},
+  numbers=left,
+  numberstyle=\tiny\color{black!55},
+  numbersep=6pt,
+  captionpos=b,
+  aboveskip=1em,
+  belowskip=1em,
+  xleftmargin=1.6em,
+  framexleftmargin=1.4em
+}
+
+\tikzset{
+  ent/.style={draw, thick, rectangle, minimum width=2.35cm, minimum height=0.82cm,
+              font=\bfseries\small, fill=white, inner sep=3pt},
+  weak/.style={ent, double distance=2.2pt},
+  rel/.style={draw, thick, diamond, aspect=2.1, inner sep=0.5pt,
+              font=\small, fill=white, align=center},
+  ident/.style={rel, double distance=1.7pt},
+  attr/.style={draw, ellipse, inner sep=2pt, font=\scriptsize, fill=white},
+  multi/.style={attr, double distance=1.6pt},
+  card/.style={font=\scriptsize\bfseries, fill=white, inner sep=1pt},
+  conn/.style={thick},
+  total/.style={thick, double distance=1.6pt},
+  cell/.style={draw, font=\scriptsize\ttfamily, inner sep=3.5pt, outer sep=0pt, fill=white},
+  rname/.style={font=\footnotesize\bfseries\ttfamily, inner sep=1pt}
+}
+
+\newcommand{\shot}[3]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{#1}{%
+      \includegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{#1}%
+    }{%
+      \setlength{\fboxsep}{12pt}%
+      \fbox{\parbox[c][2.15in][c]{0.94\textwidth}{\centering
+        \textbf{Insert screenshot here}\\[0.55em]
+        Save the image as \texttt{#1}\\[0.45em]
+        #3}}%
+    }%
+    \caption{#3}
+  \end{figure}
+}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{0.4in}
+{\large California State University, Fullerton\par}
+\vspace{0.35in}
+{\Large\bfseries CPSC 332\par}
+\vspace{0.15in}
+{\large File Structures and Database Systems\par}
+\vspace{0.55in}
+{\LARGE\bfseries University Database\par}
+\vspace{0.2in}
+{\Large Term Project Report\par}
+\vspace{0.15in}
+Fall 2026\\[0.25em]
+Dr.\ Shawn X.\ Wang\\[0.25em]
+Due December 18, 2026
+
+\vspace{0.55in}
+{\large\bfseries Team Members\par}
+\vspace{0.35in}
+\begin{tabular}{@{}llp{1.6in}l@{}}
+1. & Name: & \hrulefill & Last 4 of CWID: \hrulefill \\[1.05em]
+2. & Name: & \hrulefill & Last 4 of CWID: \hrulefill \\[1.05em]
+3. & Name: & \hrulefill & Last 4 of CWID: \hrulefill \\
+\end{tabular}
+
+\vspace{0.6in}
+\begin{tabular}{@{}ll@{}}
+Hosting account & \texttt{cs332f10} \\[0.45em]
+Web root & \texttt{\textasciitilde/homepage/} on \texttt{shell.ecs.fullerton.edu} \\[0.45em]
+Default page & \texttt{index.html} \\[0.45em]
+Database host & \texttt{mariadb} \\[0.45em]
+Database name & \texttt{cs332f10} \\
+\end{tabular}
+
+\vfill
+The implementation is uploaded in account \texttt{cs332f10}.\\
+Only one team account hosts the project.
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{ER Diagram}
+\label{sec:er}
+
+The diagram below is the Chen model for the university database. It uses the same notation as Homework~1.
+
+\begin{center}
+\begin{tikzpicture}[node distance=0pt]
+  \node[ent] (a) {Strong};
+  \node[weak, right=0.55cm of a] (b) {Weak};
+  \node[rel, right=0.7cm of b] (c) {Rel.};
+  \node[ident, right=0.55cm of c] (d) {Ident.};
+  \node[attr, right=0.7cm of d] (e) {Attribute};
+  \node[multi, right=0.45cm of e] (f) {Multi};
+  \node[attr, right=0.45cm of f] (g) {\underline{Key}};
+  \node[attr, right=0.4cm of g] (h) {\dashuline{Partial}};
+\end{tikzpicture}\\[0.45em]
+\begin{tikzpicture}
+  \draw[conn] (0,0) -- (1.3,0);
+  \node[font=\scriptsize, anchor=west] at (1.45,0) {partial participation};
+  \draw[total] (5.0,0) -- (6.3,0);
+  \node[font=\scriptsize, anchor=west] at (6.45,0) {total participation};
+  \node[font=\scriptsize, anchor=west] at (10.1,0) {1, N, M = maximum cardinality beside that entity};
+\end{tikzpicture}
+\end{center}
+
+\noindent
+Professor, Department, Course, and Student are strong entities. Section is a weak entity identified by Course through Has, so Section Number is only a partial key. Degrees is multivalued. Professor address and telephone, and student name, are composite. Grade belongs to Enrolls. A double line marks total participation: every department has a chair, every course is offered by a department, every section belongs to one course and one professor, and every student has one major.
+
+\begin{landscape}
+\begin{center}
+\begin{adjustbox}{max width=\linewidth, max height=0.97\textheight, center}
+\input{er_diagram.tex}
+\end{adjustbox}
+\end{center}
+\end{landscape}
+
+\section{Relational Model}
+\label{sec:relational}
+
+The schema below is the Elmasri and Navathe Figure~9.2 notation for the nine tables in \texttt{schema.sql}. An underlined name is a primary-key attribute. An arrow runs from each foreign key to the primary key it references. \texttt{professor\_degrees} comes from the multivalued attribute Degrees. \texttt{prerequisites}, \texttt{student\_minors}, and \texttt{enrollments} come from Requires, Minors, and Enrolls. Section's composite primary key is \texttt{(course\_number, section\_number)}.
+
+\begin{landscape}
+\begin{center}
+\begin{adjustbox}{max width=\linewidth, max height=0.97\textheight, center}
+\input{relational_model.tex}
+\end{adjustbox}
+\end{center}
+\end{landscape}
+
+\section{Source Code}
+\label{sec:source}
+
+The statements in this section are the queries executed by \texttt{professor.php} and \texttt{student.php}. Each user value is bound with a \texttt{mysqli} prepared statement. The listings after the queries are the files uploaded to \texttt{\textasciitilde/homepage/}.
+
+\subsection{Professor query A}
+Given a professor SSN, list that professor's classes.
+
+\begin{lstlisting}[language=SQL,caption={Classes taught by one professor}]
+SELECT c.course_number, c.title, s.section_number, s.classroom,
+       s.meeting_days, s.begin_time, s.end_time
+FROM sections AS s
+INNER JOIN courses AS c ON c.course_number = s.course_number
+WHERE s.professor_ssn = ?
+ORDER BY s.begin_time, c.course_number, s.section_number;
+\end{lstlisting}
+
+\subsection{Professor query B}
+Given a course number and a section number, count students for each distinct grade.
+
+\begin{lstlisting}[language=SQL,caption={Grade counts for one section}]
+SELECT grade, COUNT(*) AS student_count
+FROM enrollments
+WHERE course_number = ? AND section_number = ?
+GROUP BY grade
+ORDER BY FIELD(grade, 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C',
+               'C-', 'D+', 'D', 'D-', 'F');
+\end{lstlisting}
+
+\subsection{Student query A}
+Given a course number, list its sections and the number of students enrolled in each. Sections with no enrollments still appear because the join is a left join and the count ignores the null-padded rows.
+
+\begin{lstlisting}[language=SQL,caption={Sections of one course and their enrollment counts}]
+SELECT s.section_number, s.classroom, s.meeting_days,
+       s.begin_time, s.end_time,
+       COUNT(e.student_cwid) AS enrolled_students
+FROM sections AS s
+LEFT JOIN enrollments AS e
+       ON e.course_number = s.course_number
+      AND e.section_number = s.section_number
+WHERE s.course_number = ?
+GROUP BY s.section_number, s.classroom, s.meeting_days,
+         s.begin_time, s.end_time
+ORDER BY s.section_number;
+\end{lstlisting}
+
+\subsection{Student query B}
+Given a student CWID, list the courses that student took and the grade in each.
+
+\begin{lstlisting}[language=SQL,caption={Courses and grades for one student}]
+SELECT c.course_number, c.title, e.section_number, e.grade
+FROM enrollments AS e
+INNER JOIN courses AS c ON c.course_number = e.course_number
+WHERE e.student_cwid = ?
+ORDER BY c.course_number, e.section_number;
+\end{lstlisting}
+
+\subsection{Table definitions}
+\lstinputlisting[language=SQL,caption={schema.sql}]{../schema.sql}
+
+\subsection{Sample data}
+\lstinputlisting[language=SQL,caption={seed.sql}]{../seed.sql}
+
+\subsection{Database connection}
+\lstinputlisting[language=PHP,caption={db.php}]{../db.php}
+
+\subsection{Landing page}
+\lstinputlisting[language=HTML,caption={index.html}]{../index.html}
+
+\subsection{Professor interface}
+\lstinputlisting[language=PHP,caption={professor.php}]{../professor.php}
+
+\subsection{Student interface}
+\lstinputlisting[language=PHP,caption={student.php}]{../student.php}
+
+\subsection{Stylesheet}
+\lstinputlisting[caption={style.css}]{../style.css}
+
+\section{User Interface Screenshots}
+\label{sec:ui}
+
+Capture these three pages in a desktop browser after the site is loaded on \texttt{shell.ecs.fullerton.edu}. The boxes below are replaced when the PNG files are saved in \texttt{report/screenshots/}.
+
+\shot{screenshots/ui-home.png}{2.3in}{Landing page, \texttt{index.html}, showing the professor and student links and the Sample Test Inputs card.}
+
+\shot{screenshots/ui-professor.png}{2.3in}{Professor page, \texttt{professor.php}, showing Query~A and Query~B before a search.}
+
+\shot{screenshots/ui-student.png}{2.3in}{Student page, \texttt{student.php}, showing Query~A and Query~B before a search.}
+
+\section{Sample Run Screenshots}
+\label{sec:runs}
+
+Each figure needs the input and the result table in the same capture. The values below are loaded by \texttt{seed.sql}.
+
+\shot{screenshots/run-prof-a.png}{2.4in}{Professor Query~A. Input SSN \texttt{111223333} (Elena Vasquez). Output includes Data Structures in CS-101, MW 09:00--10:15, and Introduction to Databases in CS-214, MW 10:30--11:45.}
+
+\shot{screenshots/run-prof-b.png}{2.4in}{Professor Query~B. Input course \texttt{CPSC131}, section \texttt{01}. Output is A with 2 students, A- with 1 student, and B with 2 students.}
+
+\shot{screenshots/run-student-a.png}{2.4in}{Student Query~A. Input course \texttt{CPSC131}. Section 01 meets in CS-101 on MW 09:00--10:15 with 5 students. Section 02 meets in CS-105 on TTh 11:00--12:15 with 3 students.}
+
+\shot{screenshots/run-student-b.png}{2.4in}{Student Query~B. Input CWID \texttt{88451201} (Maya Patel). Output is CPSC131 Data Structures with A, CPSC332 Introduction to Databases with A, and CPSC335 Algorithm Engineering with B+.}
+
+\end{document}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CPSC 332 University Database</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">CPSC 332 University Database</a>
+      <nav class="nav">
+        <a class="active" href="index.html">Home</a>
+        <a href="professor.php">Professor</a>
+        <a href="student.php">Student</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="eyebrow">Computer Science · CPSC 332</p>
+    <h1>University Database</h1>
+    <p class="lede">
+      Look up the classes a professor teaches, grade totals for a section,
+      the sections of a course, and the courses a student has completed.
+    </p>
+
+    <div class="card-grid">
+      <a class="card card-link" href="professor.php">
+        <p class="card-kicker">Professor</p>
+        <h2>Classes and grade counts</h2>
+        <p>Enter a professor SSN to list meeting times, or a course and section to count each grade.</p>
+        <span class="card-action">Open professor queries</span>
+      </a>
+      <a class="card card-link" href="student.php">
+        <p class="card-kicker">Student</p>
+        <h2>Sections and transcripts</h2>
+        <p>Enter a course number to see sections and enrollment, or a CWID to list courses and grades.</p>
+        <span class="card-action">Open student queries</span>
+      </a>
+    </div>
+
+    <!-- Keep these values identical to seed.sql -->
+    <section class="card reference">
+      <h2>Sample Test Inputs</h2>
+      <p>Type these exactly, or use the try links. Dashes in an SSN are optional.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Values stored in the database</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Professor SSN</td>
+              <td>
+                <code>111223333</code> Elena Vasquez ·
+                <code>222334444</code> Marcus Chen ·
+                <code>333445555</code> Priya Shah
+              </td>
+            </tr>
+            <tr>
+              <td>Course number</td>
+              <td>
+                <code>CPSC131</code> Data Structures ·
+                <code>CPSC332</code> Introduction to Databases ·
+                <code>CPSC335</code> Algorithm Engineering ·
+                <code>MATH338</code> Applied Statistics
+              </td>
+            </tr>
+            <tr>
+              <td>Section number</td>
+              <td>
+                <code>01</code> and <code>02</code> for CPSC131 and CPSC332.
+                <code>01</code> only for CPSC335 and MATH338.
+              </td>
+            </tr>
+            <tr>
+              <td>Student CWID</td>
+              <td>
+                <code>88451201</code> Maya Patel ·
+                <code>88451202</code> Jordan Lee ·
+                <code>88451203</code> Sofia Nguyen ·
+                <code>88451204</code> Ethan Brooks ·
+                <code>88451205</code> Aisha Rahman ·
+                <code>88451206</code> Liam Ortiz ·
+                <code>88451207</code> Hannah Kim ·
+                <code>88451208</code> Noah Garcia
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>One-click checks</h3>
+      <ul class="try-list">
+        <li><a href="professor.php?query=classes&amp;ssn=111223333">Professor classes for Elena Vasquez (111223333)</a></li>
+        <li><a href="professor.php?query=grades&amp;course_number=CPSC131&amp;section_number=01">Grade counts for CPSC131 section 01 (A ×2, A- ×1, B ×2)</a></li>
+        <li><a href="student.php?query=sections&amp;course_number=CPSC131">Sections of CPSC131 with enrollment totals</a></li>
+        <li><a href="student.php?query=transcript&amp;cwid=88451201">Courses and grades for Maya Patel (88451201)</a></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Deploy on the university server</h2>
+      <ol class="steps">
+        <li>Put these files in the account web directory.</li>
+        <li>In <code>db.php</code>, replace <code>YOUR_PASSWORD_HERE</code> with the MariaDB password. Host, user, and database are already set to <code>mariadb</code> / <code>cs332f10</code>.</li>
+        <li>Load the tables, then the sample rows:</li>
+      </ol>
+      <pre class="setup"><code>mysql -h mariadb -u cs332f10 -p cs332f10 &lt; schema.sql
+mysql -h mariadb -u cs332f10 -p cs332f10 &lt; seed.sql</code></pre>
+      <p><code>index.html</code> is the default page. <code>schema.sql</code> drops the tables in reverse dependency order, so it can be imported again.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">CPSC 332 · University Database</div>
+  </footer>
+</body>
+</html>

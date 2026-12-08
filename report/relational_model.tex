@@ -1,0 +1,93 @@
+% Relational model in the Elmasri and Navathe Figure 9.2 notation.
+% Underlined attributes are the primary key. Each arrow runs from a
+% foreign key to the primary key it references. Styles are defined in report.tex.
+\begin{tikzpicture}[x=1cm, y=1cm, arr/.style={->, >=Stealth, thick, rounded corners=2pt}]
+
+  % professors. The name sits clear of the foreign-key gutter.
+  \node[rname, anchor=south west] at (2.5, 0) {professors};
+  \node[cell, anchor=north west] (p-ssn) at (0, -0.05) {\underline{ssn}};
+  \node[cell, anchor=north west] (p-name) at ([xshift=-\pgflinewidth]p-ssn.north east) {name};
+  \node[cell, anchor=north west] (p-street) at ([xshift=-\pgflinewidth]p-name.north east) {street\_address};
+  \node[cell, anchor=north west] (p-city) at ([xshift=-\pgflinewidth]p-street.north east) {city};
+  \node[cell, anchor=north west] (p-state) at ([xshift=-\pgflinewidth]p-city.north east) {state};
+  \node[cell, anchor=north west] (p-zip) at ([xshift=-\pgflinewidth]p-state.north east) {zip\_code};
+  \node[cell, anchor=north west] (p-area) at ([xshift=-\pgflinewidth]p-zip.north east) {area\_code};
+  \node[cell, anchor=north west] (p-phone) at ([xshift=-\pgflinewidth]p-area.north east) {phone\_number};
+  \node[cell, anchor=north west] (p-sex) at ([xshift=-\pgflinewidth]p-phone.north east) {sex};
+  \node[cell, anchor=north west] (p-title) at ([xshift=-\pgflinewidth]p-sex.north east) {title};
+  \node[cell, anchor=north west] (p-salary) at ([xshift=-\pgflinewidth]p-title.north east) {salary};
+
+  % departments
+  \node[rname, anchor=south west] at (2.5, -1.85) {departments};
+  \node[cell, anchor=north west] (d-num) at (0, -1.95) {\underline{dept\_number}};
+  \node[cell, anchor=north west] (d-name) at ([xshift=-\pgflinewidth]d-num.north east) {name};
+  \node[cell, anchor=north west] (d-tel) at ([xshift=-\pgflinewidth]d-name.north east) {telephone};
+  \node[cell, anchor=north west] (d-off) at ([xshift=-\pgflinewidth]d-tel.north east) {office\_location};
+  \node[cell, anchor=north west] (d-chair) at ([xshift=-\pgflinewidth]d-off.north east) {chair\_ssn};
+
+  % courses
+  \node[rname, anchor=south west] at (2.5, -3.7) {courses};
+  \node[cell, anchor=north west] (c-num) at (0, -3.8) {\underline{course\_number}};
+  \node[cell, anchor=north west] (c-title) at ([xshift=-\pgflinewidth]c-num.north east) {title};
+  \node[cell, anchor=north west] (c-book) at ([xshift=-\pgflinewidth]c-title.north east) {textbook};
+  \node[cell, anchor=north west] (c-units) at ([xshift=-\pgflinewidth]c-book.north east) {units};
+  \node[cell, anchor=north west] (c-dept) at ([xshift=-\pgflinewidth]c-units.north east) {dept\_number};
+
+  % sections
+  \node[rname, anchor=south west] at (2.5, -5.55) {sections};
+  \node[cell, anchor=north west] (s-cnum) at (0, -5.65) {\underline{course\_number}};
+  \node[cell, anchor=north west] (s-snum) at ([xshift=-\pgflinewidth]s-cnum.north east) {\underline{section\_number}};
+  \node[cell, anchor=north west] (s-room) at ([xshift=-\pgflinewidth]s-snum.north east) {classroom};
+  \node[cell, anchor=north west] (s-seats) at ([xshift=-\pgflinewidth]s-room.north east) {seats};
+  \node[cell, anchor=north west] (s-days) at ([xshift=-\pgflinewidth]s-seats.north east) {meeting\_days};
+  \node[cell, anchor=north west] (s-begin) at ([xshift=-\pgflinewidth]s-days.north east) {begin\_time};
+  \node[cell, anchor=north west] (s-end) at ([xshift=-\pgflinewidth]s-begin.north east) {end\_time};
+  \node[cell, anchor=north west] (s-prof) at ([xshift=-\pgflinewidth]s-end.north east) {professor\_ssn};
+
+  % students
+  \node[rname, anchor=south west] at (2.5, -7.4) {students};
+  \node[cell, anchor=north west] (st-cwid) at (0, -7.5) {\underline{cwid}};
+  \node[cell, anchor=north west] (st-first) at ([xshift=-\pgflinewidth]st-cwid.north east) {first\_name};
+  \node[cell, anchor=north west] (st-last) at ([xshift=-\pgflinewidth]st-first.north east) {last\_name};
+  \node[cell, anchor=north west] (st-addr) at ([xshift=-\pgflinewidth]st-last.north east) {address};
+  \node[cell, anchor=north west] (st-tel) at ([xshift=-\pgflinewidth]st-addr.north east) {telephone};
+  \node[cell, anchor=north west] (st-major) at ([xshift=-\pgflinewidth]st-tel.north east) {major\_dept};
+
+  % professor_degrees
+  \node[rname, anchor=south west] at (0, -9.25) {professor\_degrees};
+  \node[cell, anchor=north west] (pd-ssn) at (0, -9.35) {\underline{professor\_ssn}};
+  \node[cell, anchor=north west] (pd-deg) at ([xshift=-\pgflinewidth]pd-ssn.north east) {\underline{degree}};
+
+  % prerequisites
+  \node[rname, anchor=south west] at (0, -11.05) {prerequisites};
+  \node[cell, anchor=north west] (pr-c) at (0, -11.15) {\underline{course\_number}};
+  \node[cell, anchor=north west] (pr-p) at ([xshift=-\pgflinewidth]pr-c.north east) {\underline{prereq\_number}};
+
+  % student_minors
+  \node[rname, anchor=south west] at (0, -12.85) {student\_minors};
+  \node[cell, anchor=north west] (sm-cwid) at (0, -12.95) {\underline{student\_cwid}};
+  \node[cell, anchor=north west] (sm-dept) at ([xshift=-\pgflinewidth]sm-cwid.north east) {\underline{dept\_number}};
+
+  % enrollments
+  \node[rname, anchor=south west] at (0, -14.65) {enrollments};
+  \node[cell, anchor=north west] (e-cwid) at (0, -14.75) {\underline{student\_cwid}};
+  \node[cell, anchor=north west] (e-cnum) at ([xshift=-\pgflinewidth]e-cwid.north east) {\underline{course\_number}};
+  \node[cell, anchor=north west] (e-snum) at ([xshift=-\pgflinewidth]e-cnum.north east) {\underline{section\_number}};
+  \node[cell, anchor=north west] (e-grade) at ([xshift=-\pgflinewidth]e-snum.north east) {grade};
+
+  % Foreign keys travel in a left gutter, then enter the referenced key from the side.
+  \draw[arr] (pd-ssn.west) -- ++(-0.42,0) |- ([yshift=-4pt]p-ssn.west);
+  \draw[arr] (d-chair.south) ++(0,-0.16) -| ([xshift=-0.78cm]p-ssn.west) -- (p-ssn.west);
+  \draw[arr] (s-prof.south) ++(0,-0.16) -| ([xshift=-1.14cm,yshift=4pt]p-ssn.west) -- ([yshift=4pt]p-ssn.west);
+  \draw[arr] (c-dept.south) ++(0,-0.16) -| ([xshift=-0.42cm,yshift=-4pt]d-num.west) -- ([yshift=-4pt]d-num.west);
+  \draw[arr] (st-major.south) ++(0,-0.16) -| ([xshift=-0.78cm]d-num.west) -- (d-num.west);
+  \draw[arr] (sm-dept.south) ++(0,-0.16) -| ([xshift=-1.14cm,yshift=4pt]d-num.west) -- ([yshift=4pt]d-num.west);
+  \draw[arr] (s-cnum.west) -- ++(-0.42,0) |- ([yshift=-4pt]c-num.west);
+  \draw[arr] (pr-c.west) -- ++(-0.78,0) |- (c-num.west);
+  \draw[arr] (pr-p.south) ++(0,-0.16) -| ([xshift=-1.14cm,yshift=4pt]c-num.west) -- ([yshift=4pt]c-num.west);
+  \draw[arr] (sm-cwid.west) -- ++(-0.42,0) |- ([yshift=-4pt]st-cwid.west);
+  \draw[arr] (e-cwid.west) -- ++(-0.78,0) |- (st-cwid.west);
+  \draw[arr] (e-cnum.south) ++(0,-0.16) -| ([xshift=-0.42cm,yshift=-4pt]s-cnum.west) -- ([yshift=-4pt]s-cnum.west);
+  \draw[arr] (e-snum.south) ++(0,-0.16) -| ([xshift=-1.14cm]s-snum.south) -- (s-snum.south);
+
+\end{tikzpicture}

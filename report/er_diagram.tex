@@ -1,0 +1,157 @@
+% Chen ER diagram for the CPSC 332 university database.
+% Input by report.tex.
+\begin{tikzpicture}[x=1cm, y=1cm]
+
+  \node[ent] (prof) at (4.8, 13.4) {Professor};
+  \node[ent] (dept) at (18.2, 13.4) {Department};
+  \node[rel] (chairs) at (11.5, 13.4) {Chairs};
+
+  \node[weak] (section) at (4.8, 6.6) {Section};
+  \node[ent] (course) at (18.2, 6.6) {Course};
+  \node[ident] (has) at (11.5, 6.6) {Has};
+  \node[rel] (teaches) at (4.8, 10.0) {Teaches};
+  \node[rel] (offers) at (23.4, 10.2) {Offers};
+  \node[rel] (requires) at (24.2, 6.6) {Requires};
+
+  \node[ent] (student) at (11.6, 1.45) {Student};
+  \node[rel] (enrolls) at (4.8, 1.45) {Enrolls};
+  \node[rel] (majors) at (16.6, 1.45) {Majors};
+  \node[rel] (minors) at (21.4, 1.45) {Minors};
+
+  % Professor
+  \node[attr] (ssn) at (4.8, 15.6) {\underline{SSN}};
+  \node[attr] (pname) at (2.0, 14.4) {Name};
+  \node[attr] (sex) at (7.7, 15.05) {Sex};
+  \node[attr] (title) at (1.9, 12.5) {Title};
+  \node[attr] (salary) at (7.8, 12.15) {Salary};
+  \node[multi] (degrees) at (8.9, 10.9) {Degrees};
+  \node[attr] (paddr) at (2.3, 16.7) {Address};
+  \node[attr] (street) at (0.15, 17.85) {Street Address};
+  \node[attr] (city) at (2.55, 18.15) {City};
+  \node[attr] (state) at (4.55, 18.15) {State};
+  \node[attr] (zip) at (6.45, 17.7) {Zip Code};
+  \node[attr] (ptel) at (8.5, 16.55) {Telephone};
+  \node[attr] (area) at (8.7, 17.95) {Area Code};
+  \node[attr] (pnum) at (10.7, 17.45) {Number};
+
+  % Department
+  \node[attr] (dnum) at (18.2, 15.6) {\underline{Dept. Number}};
+  \node[attr] (dname) at (15.2, 14.3) {Name};
+  \node[attr] (dtel) at (21.2, 14.55) {Telephone};
+  \node[attr] (office) at (15.2, 12.15) {Office Location};
+
+  % Section. Section Number is the partial key.
+  \node[attr] (secno) at (1.45, 7.55) {\dashuline{Section Number}};
+  \node[attr] (room) at (1.55, 5.55) {Classroom};
+  \node[attr] (seats) at (8.15, 7.55) {Seats};
+  \node[attr] (days) at (8.25, 5.6) {Meeting Days};
+  \node[attr] (begins) at (2.35, 4.35) {Begin Time};
+  \node[attr] (ends) at (7.15, 4.35) {End Time};
+
+  % Course. The east side stays clear for Requires.
+  \node[attr] (cnum) at (15.3, 9.15) {\underline{Course Number}};
+  \node[attr] (ctitle) at (15.15, 7.55) {Title};
+  \node[attr] (units) at (15.3, 5.15) {Units};
+  \node[attr] (book) at (18.2, 4.55) {Textbook};
+
+  % Student
+  \node[attr] (cwid) at (11.6, -0.15) {\underline{CWID}};
+  \node[attr] (saddr) at (8.35, 2.15) {Address};
+  \node[attr] (stel) at (8.45, 0.45) {Telephone};
+  \node[attr] (sname) at (11.6, 3.25) {Name};
+  \node[attr] (first) at (9.55, 4.5) {First Name};
+  \node[attr] (last) at (13.75, 4.5) {Last Name};
+  \node[attr] (grade) at (2.15, 1.45) {Grade};
+
+  \begin{scope}[on background layer]
+    \draw[conn] (ssn) -- (prof);
+    \draw[conn] (pname) -- (prof);
+    \draw[conn] (sex) -- (prof);
+    \draw[conn] (title) -- (prof);
+    \draw[conn] (salary) -- (prof);
+    \draw[conn] (degrees) -- (prof);
+    \draw[conn] (paddr) -- (prof);
+    \draw[conn] (street) -- (paddr);
+    \draw[conn] (city) -- (paddr);
+    \draw[conn] (state) -- (paddr);
+    \draw[conn] (zip) -- (paddr);
+    \draw[conn] (ptel) -- (prof);
+    \draw[conn] (area) -- (ptel);
+    \draw[conn] (pnum) -- (ptel);
+
+    \draw[conn] (dnum) -- (dept);
+    \draw[conn] (dname) -- (dept);
+    \draw[conn] (dtel) -- (dept);
+    \draw[conn] (office) -- (dept);
+
+    \draw[conn] (secno) -- (section);
+    \draw[conn] (room) -- (section);
+    \draw[conn] (seats) -- (section);
+    \draw[conn] (days) -- (section);
+    \draw[conn] (begins) -- (section);
+    \draw[conn] (ends) -- (section);
+
+    \draw[conn] (cnum) -- (course);
+    \draw[conn] (ctitle) -- (course);
+    \draw[conn] (units) -- (course);
+    \draw[conn] (book) -- (course);
+
+    \draw[conn] (cwid) -- (student);
+    \draw[conn] (sname) -- (student);
+    \draw[conn] (first) -- (sname);
+    \draw[conn] (last) -- (sname);
+    \draw[conn] (saddr) -- (student);
+    \draw[conn] (stel) -- (student);
+    \draw[conn] (grade) -- (enrolls);
+
+    % Partial on Professor, total on Department.
+    \draw[conn] (prof) -- (chairs);
+    \draw[total] (dept) -- (chairs);
+
+    % Partial on Professor, total on Section.
+    \draw[conn] (prof) -- (teaches);
+    \draw[total] (section) -- (teaches);
+
+    % Identifying relationship. Total on the weak entity.
+    \draw[total] (section) -- (has);
+    \draw[conn] (has) -- (course);
+
+    % Partial on Department, total on Course.
+    \draw[conn] (dept.east) -- (offers.north);
+    \draw[total] (course.north east) -- (offers.south);
+
+    % Recursive prerequisites, both partial.
+    \draw[conn] (course.15) -- (requires.165);
+    \draw[conn] (course.345) -- (requires.195);
+
+    \draw[conn] (section) -- (enrolls);
+    \draw[conn] (enrolls) -- (student);
+    \draw[total] (student) -- (majors);
+    % Around the right margin, into Department from the east.
+    % Under the Minors diamond, then up the right side to Department.
+    \draw[conn] (majors.south) -- (16.6, 0.32) -- (25.2, 0.32) -- (25.2, 13.4) -- (dept.east);
+    % Below CWID, then across to Minors.
+    \draw[conn] (student.south east) -- (13.2, 0.78) -- (13.2, -0.95) -- (21.4, -0.95) -- (minors.south);
+    \draw[conn] (minors.east) -- (28.6, 1.45) -- (28.6, 12.55) -- (dept.south east);
+  \end{scope}
+
+  \node[card] at ($(prof)!0.24!(chairs)+(0,0.32)$) {1};
+  \node[card] at ($(dept)!0.24!(chairs)+(0,0.32)$) {N};
+  \node[card] at ($(prof)!0.28!(teaches)+(-0.38,0)$) {1};
+  \node[card] at ($(section)!0.28!(teaches)+(0.42,0)$) {N};
+  \node[card] at ($(section)!0.22!(has)+(0,0.32)$) {N};
+  \node[card] at ($(course)!0.22!(has)+(0,0.32)$) {1};
+  \node[card] at ($(dept.east)!0.35!(offers.north)+(0.15,0.28)$) {1};
+  \node[card] at ($(course.north east)!0.42!(offers.south)+(0.42,0)$) {N};
+  \node[card] at ($(course.15)!0.34!(requires.165)+(0,0.28)$) {M};
+  \node[card] at ($(course.345)!0.28!(requires.195)+(0,-0.28)$) {N};
+  \node[font=\tiny, fill=white, inner sep=1pt] at ($(course.15)!0.5!(requires.165)+(0,0.26)$) {course};
+  \node[font=\tiny, fill=white, inner sep=1pt] at ($(course.345)!0.42!(requires.195)+(0,-0.34)$) {prereq.};
+  \node[card] at ($(section)!0.2!(enrolls)+(0.4,0)$) {N};
+  \node[card] at ($(student)!0.18!(enrolls)+(0,-0.32)$) {M};
+  \node[card] at ($(student)!0.2!(majors)+(0,0.32)$) {N};
+  \node[card] at (24.2, 13.72) {1};
+  \node[card] at (14.6, -0.62) {M};
+  \node[card] at (26.4, 12.85) {N};
+
+\end{tikzpicture}
