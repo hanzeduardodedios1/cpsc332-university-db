@@ -1,0 +1,428 @@
+% Standalone tables and sample-data reference.
+% Source of truth: ../schema.sql (structure, keys) and ../seed.sql (rows).
+% Compile from this directory:
+%   pdflatex tables_reference.tex
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[landscape, margin=0.6in]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage[table]{xcolor}
+\usepackage{array}
+
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{headerbg}{HTML}{1B365D}
+\definecolor{rowalt}{HTML}{E7EEF6}
+\definecolor{pktag}{HTML}{FFE29A}
+\definecolor{fktag}{HTML}{FFCBA4}
+\definecolor{metgreen}{HTML}{146C36}
+\definecolor{muted}{HTML}{3E4C59}
+\definecolor{ruleline}{HTML}{1B365D}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagestyle{plain}
+\raggedbottom
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+% Start the following table on a new page when less than #1 remains.
+% Uses a length test, not negative glue, so it cannot pull a longtable
+% header above its title.
+\newcommand{\breakunless}[1]{%
+  \par
+  \ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\relax
+    \clearpage
+  \fi
+}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{T}[1]{>{\ttfamily\centering\arraybackslash}p{#1}}
+\newcolumntype{M}[1]{>{\ttfamily\raggedleft\arraybackslash}p{#1}}
+
+\newcommand{\pk}{\textcolor{pktag}{PK}}
+\newcommand{\fk}{\textcolor{fktag}{FK}}
+\newcommand{\pkfk}{\pk\textcolor{white!80}{/}\fk}
+\newcommand{\nokey}{\phantom{PK}}
+\newcommand{\alt}{\rowcolor{rowalt}}
+\newcommand{\wht}{\rowcolor{white}}
+\newcommand{\yes}{\textcolor{metgreen}{\bfseries Yes}}
+\newcommand{\na}{\textcolor{muted}{---}}
+
+% Two-line header: column name, then PK/FK tag.
+% \centering resets \\, so restore \tabularnewline before the row ends.
+\newcommand{\CH}[2]{%
+  \sffamily\centering
+  {\textcolor{white}{\scriptsize\bfseries #1}}\newline
+  {\tiny\bfseries #2}%
+  \arraybackslash
+}
+
+\newcommand{\tableintro}[3]{%
+  \noindent{\color{navy}\rule[-0.12em]{2.4pt}{1.0em}}\hspace{0.4em}%
+  {\large\bfseries\ttfamily #1}\hfill{\small\sffamily #2}\par
+  \vspace{0.1em}%
+  \noindent{\small\sffamily\color{muted}#3\par}%
+  \vspace{0.28em}%
+}
+
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+\setlength{\extrarowheight}{1.6pt}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\LTpre}{2pt}
+\setlength{\LTpost}{6pt}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries CPSC 332 University Database --- Tables Reference\par}
+\vspace{0.32em}
+{\large Fall 2026,\quad Account: \texttt{cs332f10}\par}
+\end{center}
+\vspace{-0.15em}
+{\color{ruleline}\hrule height 1pt}
+\vspace{0.55em}
+{\small\color{muted}%
+Structures and key tags are taken from \texttt{schema.sql}.
+Every sample row is taken from \texttt{seed.sql}.
+In the column headers, \textcolor{navy}{\bfseries PK} marks a primary-key column and \textcolor{navy}{\bfseries FK} marks a foreign-key column.\par}
+
+\vspace{0.85em}
+{\large\bfseries\sffamily Record counts versus project minimums\par}
+\vspace{0.15em}
+{\small\color{muted}%
+A count equal to the stated minimum meets the requirement.
+\texttt{professor\_degrees}, \texttt{prerequisites}, and \texttt{student\_minors} have no project minimum.\par}
+\vspace{0.4em}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.18}
+\noindent
+\begin{tabularx}{\textwidth}{@{}%
+  >{\raggedright\arraybackslash}X
+  >{\centering\arraybackslash}p{1.45in}
+  >{\centering\arraybackslash}p{1.7in}
+  >{\centering\arraybackslash}p{1.55in}@{}}
+\toprule
+\rowcolor{headerbg}
+{\centering\sffamily\bfseries\color{white}Table} &
+{\centering\sffamily\bfseries\color{white}Sample rows} &
+{\centering\sffamily\bfseries\color{white}Project minimum} &
+{\centering\sffamily\bfseries\color{white}Meets minimum?} \\
+\midrule
+\alt \texttt{professors} & \textbf{3} & 3+ & \yes \\
+\wht \texttt{professor\_degrees} & \textbf{6} & \na & \na \\
+\alt \texttt{departments} & \textbf{2} & 2+ & \yes \\
+\wht \texttt{courses} & \textbf{4} & 4+ & \yes \\
+\alt \texttt{prerequisites} & \textbf{3} & \na & \na \\
+\wht \texttt{sections} & \textbf{6} & 6+ & \yes \\
+\alt \texttt{students} & \textbf{8} & 8+ & \yes \\
+\wht \texttt{student\_minors} & \textbf{4} & \na & \na \\
+\alt \texttt{enrollments} & \textbf{20} & 20+ & \yes \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+% ---------------------------------------------------------------------------
+\vspace{0.85em}
+\noindent\begin{minipage}{\textwidth}
+\tableintro{professors}{3 rows}{%
+Primary key: \texttt{(ssn)}. No foreign keys.}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.14}
+\centering
+\begin{tabular}{@{}T{0.78in}L{1.05in}L{1.22in}L{0.74in}T{0.44in}T{0.66in}T{0.68in}T{0.88in}T{0.36in}L{1.42in}M{0.70in}@{}}
+\toprule
+\rowcolor{headerbg}
+\CH{ssn}{\pk} &
+\CH{name}{\nokey} &
+\CH{street\_address}{\nokey} &
+\CH{city}{\nokey} &
+\CH{state}{\nokey} &
+\CH{zip\_code}{\nokey} &
+\CH{area\_code}{\nokey} &
+\CH{phone\_number}{\nokey} &
+\CH{sex}{\nokey} &
+\CH{title}{\nokey} &
+\CH{salary}{\nokey} \\
+\midrule
+\alt 111223333 & Elena Vasquez & 1201 N Harbor Blvd & Fullerton & CA & 92832 & 657 & 5550148 & F & Professor & 142500.00 \\
+\wht 222334444 & Marcus Chen & 815 W Chapman Ave & Fullerton & CA & 92833 & 657 & 5550196 & M & Professor & 136750.00 \\
+\alt 333445555 & Priya Shah & 245 E Wilshire Ave & Fullerton & CA & 92832 & 714 & 5550173 & F & Assistant Professor & 98000.00 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+\end{minipage}
+% ---------------------------------------------------------------------------
+\vspace{0.85em}
+\noindent\begin{minipage}{\textwidth}
+\tableintro{professor\_degrees}{6 rows}{%
+Primary key: \texttt{(professor\_ssn, degree)}.
+Foreign key: \texttt{professor\_ssn} $\rightarrow$ \texttt{professors(ssn)}.}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.14}
+\centering
+\begin{tabular}{@{}T{1.85in}T{1.25in}@{}}
+\toprule
+\rowcolor{headerbg}
+\CH{professor\_ssn}{\pkfk} &
+\CH{degree}{\pk} \\
+\midrule
+\alt 111223333 & Ph.D. \\
+\wht 111223333 & M.S. \\
+\alt 222334444 & Ph.D. \\
+\wht 222334444 & M.S. \\
+\alt 333445555 & M.S. \\
+\wht 333445555 & B.S. \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+\end{minipage}
+% ---------------------------------------------------------------------------
+\vspace{0.85em}
+\noindent\begin{minipage}{\textwidth}
+\tableintro{departments}{2 rows}{%
+Primary key: \texttt{(dept\_number)}.
+Foreign key: \texttt{chair\_ssn} $\rightarrow$ \texttt{professors(ssn)}.}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.14}
+\centering
+\begin{tabular}{@{}T{1.20in}L{2.15in}T{1.55in}T{1.70in}T{1.35in}@{}}
+\toprule
+\rowcolor{headerbg}
+\CH{dept\_number}{\pk} &
+\CH{name}{\nokey} &
+\CH{telephone}{\nokey} &
+\CH{office\_location}{\nokey} &
+\CH{chair\_ssn}{\fk} \\
+\midrule
+\alt 1 & Computer Science & 657-278-3700 & CS-522 & 111223333 \\
+\wht 2 & Mathematics & 657-278-3631 & MH-154 & 222334444 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+\end{minipage}
+% ---------------------------------------------------------------------------
+\vspace{0.85em}
+\noindent\begin{minipage}{\textwidth}
+\tableintro{courses}{4 rows}{%
+Primary key: \texttt{(course\_number)}.
+Foreign key: \texttt{dept\_number} $\rightarrow$ \texttt{departments(dept\_number)}.}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\centering
+\begin{tabular}{@{}T{1.20in}L{2.00in}L{4.45in}T{0.50in}T{0.95in}@{}}
+\toprule
+\rowcolor{headerbg}
+\CH{course\_number}{\pk} &
+\CH{title}{\nokey} &
+\CH{textbook}{\nokey} &
+\CH{units}{\nokey} &
+\CH{dept\_number}{\fk} \\
+\midrule
+\alt CPSC131 & Data Structures &
+Data Structures and Algorithms in Java by Goodrich, Tamassia, and Goldwasser &
+3 & 1 \\
+\wht CPSC332 & Introduction to Databases &
+Database System Concepts by Silberschatz, Korth, and Sudarshan &
+3 & 1 \\
+\alt CPSC335 & Algorithm Engineering &
+Introduction to Algorithms by Cormen, Leiserson, Rivest, and Stein &
+3 & 1 \\
+\wht MATH338 & Applied Statistics &
+Introduction to the Practice of Statistics by Moore, McCabe, and Craig &
+3 & 2 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+\end{minipage}
+% ---------------------------------------------------------------------------
+\vspace{0.85em}
+\noindent\begin{minipage}{\textwidth}
+\tableintro{prerequisites}{3 rows}{%
+Primary key: \texttt{(course\_number, prereq\_number)}.
+Foreign keys: \texttt{course\_number} $\rightarrow$ \texttt{courses(course\_number)};
+\texttt{prereq\_number} $\rightarrow$ \texttt{courses(course\_number)}.}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.14}
+\centering
+\begin{tabular}{@{}T{1.85in}T{1.85in}@{}}
+\toprule
+\rowcolor{headerbg}
+\CH{course\_number}{\pkfk} &
+\CH{prereq\_number}{\pkfk} \\
+\midrule
+\alt CPSC332 & CPSC131 \\
+\wht CPSC335 & CPSC131 \\
+\alt CPSC335 & CPSC332 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+\end{minipage}
+% ---------------------------------------------------------------------------
+\vspace{0.85em}
+\noindent\begin{minipage}{\textwidth}
+\tableintro{sections}{6 rows}{%
+Primary key: \texttt{(course\_number, section\_number)}.
+Foreign keys: \texttt{course\_number} $\rightarrow$ \texttt{courses(course\_number)};
+\texttt{professor\_ssn} $\rightarrow$ \texttt{professors(ssn)}.}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.14}
+\centering
+\begin{tabular}{@{}T{1.32in}T{1.22in}T{0.95in}T{0.58in}T{1.12in}T{0.98in}T{0.90in}T{1.28in}@{}}
+\toprule
+\rowcolor{headerbg}
+\CH{course\_number}{\pkfk} &
+\CH{section\_number}{\pk} &
+\CH{classroom}{\nokey} &
+\CH{seats}{\nokey} &
+\CH{meeting\_days}{\nokey} &
+\CH{begin\_time}{\nokey} &
+\CH{end\_time}{\nokey} &
+\CH{professor\_ssn}{\fk} \\
+\midrule
+\alt CPSC131 & 01 & CS-101 & 40 & MW & 09:00:00 & 10:15:00 & 111223333 \\
+\wht CPSC131 & 02 & CS-105 & 35 & TTh & 11:00:00 & 12:15:00 & 333445555 \\
+\alt CPSC332 & 01 & CS-214 & 32 & MW & 10:30:00 & 11:45:00 & 111223333 \\
+\wht CPSC332 & 02 & CS-220 & 32 & TTh & 14:00:00 & 15:15:00 & 333445555 \\
+\alt CPSC335 & 01 & CS-301 & 30 & MW & 13:00:00 & 14:15:00 & 333445555 \\
+\wht MATH338 & 01 & MH-412 & 45 & TTh & 09:30:00 & 10:45:00 & 222334444 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+\end{minipage}
+% ---------------------------------------------------------------------------
+\vspace{0.85em}
+\noindent\begin{minipage}{\textwidth}
+\tableintro{students}{8 rows}{%
+Primary key: \texttt{(cwid)}.
+Foreign key: \texttt{major\_dept} $\rightarrow$ \texttt{departments(dept\_number)}.}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.14}
+\centering
+\begin{tabular}{@{}T{0.92in}L{1.02in}L{1.02in}L{3.72in}T{1.22in}T{1.00in}@{}}
+\toprule
+\rowcolor{headerbg}
+\CH{cwid}{\pk} &
+\CH{first\_name}{\nokey} &
+\CH{last\_name}{\nokey} &
+\CH{address}{\nokey} &
+\CH{telephone}{\nokey} &
+\CH{major\_dept}{\fk} \\
+\midrule
+\alt 88451201 & Maya & Patel & 410 N Pomona Ave, Fullerton, CA 92832 & 657-555-0101 & 1 \\
+\wht 88451202 & Jordan & Lee & 88 E Union Ave, Fullerton, CA 92832 & 657-555-0102 & 1 \\
+\alt 88451203 & Sofia & Nguyen & 1520 W Orangethorpe Ave, Fullerton, CA 92833 & 714-555-0103 & 1 \\
+\wht 88451204 & Ethan & Brooks & 730 S Harbor Blvd, Fullerton, CA 92832 & 657-555-0104 & 2 \\
+\alt 88451205 & Aisha & Rahman & 19 Brookdale Pl, Fullerton, CA 92831 & 714-555-0105 & 1 \\
+\wht 88451206 & Liam & Ortiz & 640 Williamson Ave, Fullerton, CA 92832 & 657-555-0106 & 2 \\
+\alt 88451207 & Hannah & Kim & 2550 Nutwood Ave, Fullerton, CA 92831 & 657-555-0107 & 1 \\
+\wht 88451208 & Noah & Garcia & 901 E Chapman Ave, Fullerton, CA 92831 & 714-555-0108 & 2 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+\end{minipage}
+% ---------------------------------------------------------------------------
+\vspace{0.85em}
+\noindent\begin{minipage}{\textwidth}
+\tableintro{student\_minors}{4 rows}{%
+Primary key: \texttt{(student\_cwid, dept\_number)}.
+Foreign keys: \texttt{student\_cwid} $\rightarrow$ \texttt{students(cwid)};
+\texttt{dept\_number} $\rightarrow$ \texttt{departments(dept\_number)}.
+These rows are minors only; majors stay on \texttt{students.major\_dept}.}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.14}
+\centering
+\begin{tabular}{@{}T{1.85in}T{1.45in}@{}}
+\toprule
+\rowcolor{headerbg}
+\CH{student\_cwid}{\pkfk} &
+\CH{dept\_number}{\pkfk} \\
+\midrule
+\alt 88451201 & 2 \\
+\wht 88451203 & 2 \\
+\alt 88451204 & 1 \\
+\wht 88451208 & 1 \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+\end{minipage}
+% ---------------------------------------------------------------------------
+\breakunless{6.6in}
+\tableintro{enrollments}{20 rows}{%
+Primary key: \texttt{(student\_cwid, course\_number, section\_number)}.
+Foreign keys: \texttt{student\_cwid} $\rightarrow$ \texttt{students(cwid)};
+\texttt{(course\_number, section\_number)} $\rightarrow$ \texttt{sections(course\_number, section\_number)}.}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}T{1.90in}T{1.90in}T{1.90in}T{1.05in}@{}}
+\toprule
+\rowcolor{headerbg}
+\CH{student\_cwid}{\pkfk} &
+\CH{course\_number}{\pkfk} &
+\CH{section\_number}{\pkfk} &
+\CH{grade}{\nokey} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\alt 88451201 & CPSC131 & 01 & A \\
+\wht 88451202 & CPSC131 & 01 & A \\
+\alt 88451203 & CPSC131 & 01 & A- \\
+\wht 88451204 & CPSC131 & 01 & B \\
+\alt 88451205 & CPSC131 & 01 & B \\
+\wht 88451207 & CPSC131 & 02 & A- \\
+\alt 88451208 & CPSC131 & 02 & B- \\
+\wht 88451206 & CPSC131 & 02 & C \\
+\alt 88451201 & CPSC332 & 01 & A \\
+\wht 88451202 & CPSC332 & 01 & B \\
+\alt 88451203 & CPSC332 & 01 & B+ \\
+\wht 88451205 & CPSC332 & 01 & C+ \\
+\alt 88451207 & CPSC332 & 02 & B+ \\
+\wht 88451204 & CPSC332 & 02 & A- \\
+\alt 88451208 & CPSC332 & 02 & B- \\
+\wht 88451201 & CPSC335 & 01 & B+ \\
+\alt 88451202 & CPSC335 & 01 & A- \\
+\wht 88451203 & CPSC335 & 01 & A \\
+\alt 88451204 & MATH338 & 01 & A \\
+\wht 88451206 & MATH338 & 01 & B+ \\
+\end{longtable}
+\endgroup
+
+\end{document}

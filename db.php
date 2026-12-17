@@ -3,13 +3,25 @@ declare(strict_types=1);
 
 /**
  * Shared MariaDB connection for the CPSC 332 university database.
- * Replace YOUR_PASSWORD_HERE before uploading to the university server.
+ *
+ * Local preview sets DB_HOST, DB_USER, DB_PASS, and DB_NAME.
+ * On shell.ecs.fullerton.edu those variables are unset, so the
+ * connection uses the campus defaults below. Replace the password
+ * fallback before uploading.
  */
+function env_or(string $name, string $default): string
+{
+    $value = getenv($name);
+    if ($value === false || $value === '') {
+        return $default;
+    }
+    return $value;
+}
 
-$host = 'mariadb';
-$user = 'cs332f10';
-$pass = 'YOUR_PASSWORD_HERE';
-$db   = 'cs332f10';
+$host = env_or('DB_HOST', 'mariadb');
+$user = env_or('DB_USER', 'cs332f10');
+$pass = env_or('DB_PASS', 'YOUR_PASSWORD_HERE');
+$db   = env_or('DB_NAME', 'cs332f10');
 
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 

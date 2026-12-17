@@ -49,7 +49,8 @@
   \node[attr] (ends) at (7.15, 4.35) {End Time};
 
   % Course. The east side stays clear for Requires.
-  \node[attr] (cnum) at (15.3, 9.15) {\underline{Course Number}};
+  % Extra vertical padding keeps the solid primary-key line inside the oval.
+  \node[attr, inner ysep=4pt] (cnum) at (15.3, 9.15) {\underline{Course Number}};
   \node[attr] (ctitle) at (15.15, 7.55) {Title};
   \node[attr] (units) at (15.3, 5.15) {Units};
   \node[attr] (book) at (18.2, 4.55) {Textbook};
@@ -136,7 +137,7 @@
   \end{scope}
 
   \node[card] at ($(prof)!0.24!(chairs)+(0,0.32)$) {1};
-  \node[card] at ($(dept)!0.24!(chairs)+(0,0.32)$) {N};
+  \node[card] at ($(dept)!0.24!(chairs)+(0,0.32)$) {1};
   \node[card] at ($(prof)!0.28!(teaches)+(-0.38,0)$) {1};
   \node[card] at ($(section)!0.28!(teaches)+(0.42,0)$) {N};
   \node[card] at ($(section)!0.22!(has)+(0,0.32)$) {N};

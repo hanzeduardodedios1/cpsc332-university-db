@@ -116,7 +116,7 @@ page_start('Student queries', 'student');
 
     <section class="card">
       <h2>Query A — Sections of a course</h2>
-      <p>List each section’s classroom, meeting days, begin and end time, and number of enrolled students.</p>
+      <p>List each section's classroom, meeting days, begin and end time, and number of enrolled students.</p>
       <form class="query-form" method="get" action="student.php">
         <input type="hidden" name="query" value="sections">
         <div class="field">

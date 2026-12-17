@@ -104,18 +104,6 @@
         <li><a href="student.php?query=transcript&amp;cwid=88451201">Courses and grades for Maya Patel (88451201)</a></li>
       </ul>
     </section>
-
-    <section class="card">
-      <h2>Deploy on the university server</h2>
-      <ol class="steps">
-        <li>Put these files in the account web directory.</li>
-        <li>In <code>db.php</code>, replace <code>YOUR_PASSWORD_HERE</code> with the MariaDB password. Host, user, and database are already set to <code>mariadb</code> / <code>cs332f10</code>.</li>
-        <li>Load the tables, then the sample rows:</li>
-      </ol>
-      <pre class="setup"><code>mysql -h mariadb -u cs332f10 -p cs332f10 &lt; schema.sql
-mysql -h mariadb -u cs332f10 -p cs332f10 &lt; seed.sql</code></pre>
-      <p><code>index.html</code> is the default page. <code>schema.sql</code> drops the tables in reverse dependency order, so it can be imported again.</p>
-    </section>
   </main>
 
   <footer class="site-footer">
